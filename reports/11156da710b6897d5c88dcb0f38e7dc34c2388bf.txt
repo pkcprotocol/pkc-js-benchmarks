@@ -1,0 +1,746 @@
+┌────────────────────────────────────────────────────┬──────────┬──────────────────────────┬────────┬─────────┬─────────┐
+│ (index)                                            │ runtime  │ benchmark                │ median │ average │ success │
+├────────────────────────────────────────────────────┼──────────┼──────────────────────────┼────────┼─────────┼─────────┤
+│ PUBLISH                                            │          │                          │        │         │         │
+│                                                    │          │                          │        │         │         │
+│                                                    │          │                          │        │         │         │
+│ https://pubsubprovider.xyz [environment-dependent] │          │                          │        │         │         │
+│                                                    │ 'node'   │ 'challenge request'      │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'node'   │ 'challenge'              │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'node'   │ 'challenge answer'       │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'node'   │ 'challenge verification' │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge request'      │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge'              │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge answer'       │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge verification' │ NaN    │ NaN     │ '0/1'   │
+│ libp2p js client [environment-dependent]           │          │                          │        │         │         │
+│                                                    │ 'node'   │ 'challenge request'      │ 0.005  │ 0.005   │ '1/1'   │
+│                                                    │ 'node'   │ 'challenge'              │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'node'   │ 'challenge answer'       │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'node'   │ 'challenge verification' │ 0.13   │ 0.13    │ '1/1'   │
+│                                                    │ 'chrome' │ 'challenge request'      │ 0.011  │ 0.011   │ '1/1'   │
+│                                                    │ 'chrome' │ 'challenge'              │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge answer'       │ NaN    │ NaN     │ '0/1'   │
+│                                                    │ 'chrome' │ 'challenge verification' │ 0.152  │ 0.152   │ '1/1'   │
+└────────────────────────────────────────────────────┴──────────┴──────────────────────────┴────────┴─────────┴─────────┘
+  https://pubsubprovider.xyz (node) process: rss 245.41MB, heap after gc 86.2MB, cpu 1571ms, event loop p99 11.2ms max 238.68ms, gc 47.3ms
+  https://pubsubprovider.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 93.6ms, gc -ms, long tasks 202ms
+  libp2p js client (node) process: rss 328.98MB, heap after gc 136.36MB, cpu 3166ms, event loop p99 82.71ms max 246.28ms, gc 70.3ms
+  libp2p js client (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 100.7ms max 100.7ms, gc -ms, long tasks 298ms
+┌──────────────────────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────────────────────────┬────────┬─────────┬─────────┐
+│ (index)                                                                                      │ runtime  │ benchmark                           │ median │ average │ success │
+├──────────────────────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────────────────────────┼────────┼─────────┼─────────┤
+│ REPLY PROPAGATION                                                                            │          │                                     │        │         │         │
+│                                                                                              │          │                                     │        │         │         │
+│                                                                                              │          │                                     │        │         │         │
+│ reader: kubo rpc                                                                             │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ 1.147  │ 1.147   │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ 0.974  │ 0.974   │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ 1.026  │ 1.026   │ '1/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ 1.049  │ 1.052   │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ 0.042  │ 0.044   │ '10/10' │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ 0.984  │ 0.981   │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ 1.025  │ 1.025   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ 1.187  │ 1.187   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ 0.983  │ 0.983   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ 1.035  │ 1.035   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ 1.068  │ 1.068   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ 0.038  │ 0.039   │ '10/10' │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ 0.996  │ 0.995   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ 1.032  │ 1.032   │ '9/9'   │
+│ reader: libp2p js client                                                                     │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ 0.257  │ 0.257   │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ 0.07   │ 0.07    │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ 0.11   │ 0.11    │ '1/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ 0.119  │ 0.119   │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ 0.032  │ 0.033   │ '10/10' │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ 0.124  │ 0.123   │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ 0.155  │ 0.156   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ 0.206  │ 0.206   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ 0.158  │ 0.158   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ 0.207  │ 0.207   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ 0.168  │ 0.168   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ 0.044  │ 0.047   │ '10/10' │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ 0.164  │ 0.169   │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ 0.205  │ 0.216   │ '9/9'   │
+│ reader: ipfs gateway                                                                         │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ 11.007 │ 11.007  │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ 10.647 │ 10.647  │ '1/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ 10.68  │ 10.68   │ '1/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ 10.48  │ 10.334  │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ 0.04   │ 0.041   │ '10/10' │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ 10.548 │ 10.569  │ '9/9'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ 10.597 │ 10.611  │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ 0.151  │ 0.151   │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ 10.279 │ 10.279  │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ 10.312 │ 10.312  │ '1/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ 10.517 │ 10.388  │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ 0.036  │ 0.039   │ '10/10' │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ 10.69  │ 10.7    │ '9/9'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ 10.726 │ 10.74   │ '9/9'   │
+│ remote community, reader: kubo rpc [environment-dependent]                                   │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+│ remote community, reader: libp2p js client [environment-dependent]                           │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+│ remote community, reader: ipfs gateway [environment-dependent]                               │          │                                     │        │         │         │
+│                                                                                              │ 'node'   │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'node'   │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'node'   │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'node'   │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'post initial load (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply propagation (first sample)'  │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation (first)' │ NaN    │ NaN     │ '0/1'   │
+│                                                                                              │ 'chrome' │ 'post initial load'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish'                     │ NaN    │ NaN     │ '0/3'   │
+│                                                                                              │ 'chrome' │ 'reply propagation'                 │ NaN    │ NaN     │ '0/2'   │
+│                                                                                              │ 'chrome' │ 'reply publish+propagation'         │ NaN    │ NaN     │ '0/2'   │
+└──────────────────────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────────────────────────┴────────┴─────────┴─────────┘
+  reader: kubo rpc (node) process: rss 232.19MB, heap after gc 64.91MB, cpu 914ms, event loop p99 11.52ms max 58.29ms, gc 14.3ms
+  reader: kubo rpc (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 8.9ms max 31.6ms, gc -ms, long tasks 0ms
+  reader: libp2p js client (node) process: rss 307.3MB, heap after gc 114.58MB, cpu 3687ms, event loop p99 34.77ms max 51.97ms, gc 77.7ms
+  reader: libp2p js client (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 19.1ms max 22.7ms, gc -ms, long tasks 0ms
+  reader: ipfs gateway (node) process: rss 227.14MB, heap after gc 63.62MB, cpu 2773ms, event loop p99 11.21ms max 115.67ms, gc 139.1ms
+  reader: ipfs gateway (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 22.7ms, gc -ms, long tasks 68ms
+  remote community, reader: kubo rpc (node) process: rss 220.91MB, heap after gc 60.86MB, cpu 1447ms, event loop p99 11.2ms max 21.76ms, gc 31ms
+  remote community, reader: kubo rpc (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 6.2ms, gc -ms, long tasks 0ms
+  remote community, reader: libp2p js client (node) process: rss 266.45MB, heap after gc 106.15MB, cpu 3780ms, event loop p99 11.2ms max 39.19ms, gc 88.7ms
+  remote community, reader: libp2p js client (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 19.9ms, gc -ms, long tasks 0ms
+  remote community, reader: ipfs gateway (node) process: rss 208.98MB, heap after gc 60.47MB, cpu 1449ms, event loop p99 11.2ms max 20.68ms, gc 31.3ms
+  remote community, reader: ipfs gateway (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 1.8ms, gc -ms, long tasks 0ms
+┌──────────────────────────────────────────┬──────────┬───────────────────────────────┬────────┬─────────┬─────────┐
+│ (index)                                  │ runtime  │ benchmark                     │ median │ average │ success │
+├──────────────────────────────────────────┼──────────┼───────────────────────────────┼────────┼─────────┼─────────┤
+│ COMMENT UPDATE PROPAGATION               │          │                               │        │         │         │
+│                                          │          │                               │        │         │         │
+│                                          │          │                               │        │         │         │
+│ reader: kubo rpc                         │          │                               │        │         │         │
+│                                          │ 'node'   │ 'post initial load (s)'       │ 1.099  │ 1.162   │ '3/3'   │
+│                                          │ 'node'   │ 'vote publish (s)'            │ 0.025  │ 0.025   │ '3/3'   │
+│                                          │ 'node'   │ 'vote propagation (s)'        │ 1.018  │ 1.018   │ '3/3'   │
+│                                          │ 'node'   │ 'edit publish (s)'            │ 0.024  │ 0.024   │ '3/3'   │
+│                                          │ 'node'   │ 'edit propagation (s)'        │ 1.019  │ 1.018   │ '3/3'   │
+│                                          │ 'node'   │ 'median vote propagation (s)' │ 1.018  │ ''      │ ''      │
+│                                          │ 'node'   │ 'median edit propagation (s)' │ 1.019  │ ''      │ ''      │
+│                                          │ 'chrome' │ 'post initial load (s)'       │ 1.093  │ 1.129   │ '3/3'   │
+│                                          │ 'chrome' │ 'vote publish (s)'            │ 0.022  │ 0.029   │ '3/3'   │
+│                                          │ 'chrome' │ 'vote propagation (s)'        │ 1.014  │ 1.009   │ '3/3'   │
+│                                          │ 'chrome' │ 'edit publish (s)'            │ 0.023  │ 0.023   │ '3/3'   │
+│                                          │ 'chrome' │ 'edit propagation (s)'        │ 1.016  │ 1.016   │ '3/3'   │
+│                                          │ 'chrome' │ 'median vote propagation (s)' │ 1.014  │ ''      │ ''      │
+│                                          │ 'chrome' │ 'median edit propagation (s)' │ 1.016  │ ''      │ ''      │
+│ reader: libp2p js client                 │          │                               │        │         │         │
+│                                          │ 'node'   │ 'post initial load (s)'       │ 0.162  │ 0.201   │ '3/3'   │
+│                                          │ 'node'   │ 'vote publish (s)'            │ 0.019  │ 0.02    │ '3/3'   │
+│                                          │ 'node'   │ 'vote propagation (s)'        │ 0.157  │ 0.15    │ '3/3'   │
+│                                          │ 'node'   │ 'edit publish (s)'            │ 0.02   │ 0.023   │ '3/3'   │
+│                                          │ 'node'   │ 'edit propagation (s)'        │ 0.169  │ 0.165   │ '3/3'   │
+│                                          │ 'node'   │ 'median vote propagation (s)' │ 0.157  │ ''      │ ''      │
+│                                          │ 'node'   │ 'median edit propagation (s)' │ 0.169  │ ''      │ ''      │
+│                                          │ 'chrome' │ 'post initial load (s)'       │ 0.214  │ 0.216   │ '3/3'   │
+│                                          │ 'chrome' │ 'vote publish (s)'            │ 0.026  │ 0.027   │ '3/3'   │
+│                                          │ 'chrome' │ 'vote propagation (s)'        │ 0.203  │ 0.214   │ '3/3'   │
+│                                          │ 'chrome' │ 'edit publish (s)'            │ 0.028  │ 0.028   │ '3/3'   │
+│                                          │ 'chrome' │ 'edit propagation (s)'        │ 0.184  │ 0.182   │ '3/3'   │
+│                                          │ 'chrome' │ 'median vote propagation (s)' │ 0.203  │ ''      │ ''      │
+│                                          │ 'chrome' │ 'median edit propagation (s)' │ 0.184  │ ''      │ ''      │
+│ reader: ipfs gateway                     │          │                               │        │         │         │
+│                                          │ 'node'   │ 'post initial load (s)'       │ 5.354  │ 5.354   │ '2/2'   │
+│                                          │ 'node'   │ 'vote publish (s)'            │ 0.025  │ 0.025   │ '2/2'   │
+│                                          │ 'node'   │ 'vote propagation (s)'        │ 10.402 │ 10.402  │ '2/2'   │
+│                                          │ 'node'   │ 'edit publish (s)'            │ 0.028  │ 0.028   │ '2/2'   │
+│                                          │ 'node'   │ 'edit propagation (s)'        │ 10.349 │ 10.349  │ '2/2'   │
+│                                          │ 'node'   │ 'median vote propagation (s)' │ 10.402 │ ''      │ ''      │
+│                                          │ 'node'   │ 'median edit propagation (s)' │ 10.349 │ ''      │ ''      │
+└──────────────────────────────────────────┴──────────┴───────────────────────────────┴────────┴─────────┴─────────┘
+  reader: kubo rpc (node) process: rss 231.64MB, heap after gc 64.2MB, cpu 1080ms, event loop p99 20.17ms max 89.78ms, gc 30.2ms
+  reader: kubo rpc (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 25.2ms max 25.3ms, gc -ms, long tasks 66ms
+  reader: libp2p js client (node) process: rss 304.52MB, heap after gc 113.24MB, cpu 3308ms, event loop p99 50.27ms max 67.63ms, gc 77.9ms
+  reader: libp2p js client (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 45.5ms max 45.5ms, gc -ms, long tasks 66ms
+  reader: ipfs gateway (node) process: rss 228.95MB, heap after gc 66.11MB, cpu 1512ms, event loop p99 11.39ms max 135.27ms, gc 61.3ms
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────┬──────────────────────────────────────┬────────┬─────────┬──────────┐
+│ (index)                                                                                                                                                                                │ runtime  │ benchmark                            │ median │ average │ success  │
+├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────┼──────────────────────────────────────┼────────┼─────────┼──────────┤
+│ LOCAL PUBLISH                                                                                                                                                                          │          │                                      │        │         │          │
+│                                                                                                                                                                                        │          │                                      │        │         │          │
+│                                                                                                                                                                                        │          │                                      │        │         │          │
+│ publisher: kubo rpc, challenge: none, burst: 1                                                                                                                                         │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 0.046  │ 0.056   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.264  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 0.046  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 0.087  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 0.087  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 16.67  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 57.89  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ 0.047  │ 0.086   │ '10/10'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'warmup publish to verification (s)' │ 0.234  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'median publish to verification (s)' │ 0.047  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'p95publish to verification (s)'     │ 0.322  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'max publish to verification (s)'    │ 0.322  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 11.17  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'community cpu per publication (ms)' │ 149.94 │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: none, burst: 10                                                                                                                                        │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 0.324  │ 2.275   │ '30/30'  │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.283  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 0.324  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 10.259 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 10.312 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0.97   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 30     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 76.46  │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: none, burst: 50                                                                                                                                        │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 2.2    │ 4.685   │ '56/100' │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.298  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 2.2    │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 11.526 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 11.949 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0.47   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 56     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 44     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 105.33 │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: question, burst: 1                                                                                                                                     │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.027  │ 0.027   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to challenge (s)'           │ 0.026  │ 0.025   │ '10/10'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 10     │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: question, burst: 1 (cpu profiled)                                                                                                                      │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.027  │ 0.028   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 10     │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: question, burst: 10                                                                                                                                    │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/30'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.256  │ 1.074   │ '24/30'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 30     │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: question, burst: 50                                                                                                                                    │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/100'  │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 1.575  │ 3.916   │ '52/100' │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 100    │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: none, burst: 1                                                                                                                                 │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 0.039  │ 0.064   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.434  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 0.039  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 0.157  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 0.157  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 14.84  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 92.09  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ 0.035  │ 0.084   │ '10/10'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'warmup publish to verification (s)' │ 0.436  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'median publish to verification (s)' │ 0.035  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'p95publish to verification (s)'     │ 0.324  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'max publish to verification (s)'    │ 0.324  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 11.61  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'community cpu per publication (ms)' │ 150.81 │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: none, burst: 10                                                                                                                                │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 0.241  │ 1.649   │ '28/30'  │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.389  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 0.241  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 10.115 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 10.125 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0.35   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 28     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 2      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 108.19 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ 0.229  │ 1.244   │ '30/30'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'warmup publish to verification (s)' │ 0.421  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'median publish to verification (s)' │ 0.229  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'p95publish to verification (s)'     │ 10.118 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'max publish to verification (s)'    │ 10.127 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 1.46   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 30     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'community cpu per publication (ms)' │ 75.79  │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: none, burst: 50                                                                                                                                │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 1.277  │ 4.796   │ '97/100' │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.398  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 1.277  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 10.608 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 10.611 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0.81   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 97     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 3      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 77.43  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ 0.972  │ 3.35    │ '92/100' │
+│                                                                                                                                                                                        │ 'chrome' │ 'warmup publish to verification (s)' │ 0.418  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'median publish to verification (s)' │ 0.972  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'p95publish to verification (s)'     │ 10.373 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'max publish to verification (s)'    │ 10.419 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 1.3    │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 92     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 8      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'community cpu per publication (ms)' │ 52.03  │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: question, burst: 1                                                                                                                             │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.026  │ 0.026   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 10     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to challenge (s)'           │ 0.029  │ 0.029   │ '10/10'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 10     │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: question, burst: 1 (cpu profiled)                                                                                                              │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/10'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.025  │ 0.027   │ '10/10'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 10     │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: question, burst: 10                                                                                                                            │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/30'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.195  │ 0.843   │ '30/30'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 30     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/30'   │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to challenge (s)'           │ 0.177  │ 0.182   │ '30/30'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 30     │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: question, burst: 10 (cpu profiled)                                                                                                             │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/30'   │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 0.176  │ 1.194   │ '29/30'  │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 30     │ ''      │ ''       │
+│ publisher: libp2p js client, challenge: question, burst: 50                                                                                                                            │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/100'  │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to challenge (s)'           │ 10.397 │ 6.568   │ '59/100' │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 100    │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to verification (s)'        │ NaN    │ NaN     │ '0/100'  │
+│                                                                                                                                                                                        │ 'chrome' │ 'publish to challenge (s)'           │ 0.774  │ 4.099   │ '76/100' │
+│                                                                                                                                                                                        │ 'chrome' │ 'throughput publications per second' │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'succeeded'                          │ 0      │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'chrome' │ 'failed'                             │ 100    │ ''      │ ''       │
+│ publisher: kubo rpc, challenge: none, burst: 50, same author                                                                                                                           │          │                                      │        │         │          │
+│                                                                                                                                                                                        │ 'node'   │ 'publish to verification (s)'        │ 2.345  │ 4.265   │ '68/100' │
+│                                                                                                                                                                                        │ 'node'   │ 'warmup publish to verification (s)' │ 0.341  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'median publish to verification (s)' │ 2.345  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'p95publish to verification (s)'     │ 11.68  │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'max publish to verification (s)'    │ 12.061 │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'throughput publications per second' │ 0.57   │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'succeeded'                          │ 68     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'failed'                             │ 32     │ ''      │ ''       │
+│                                                                                                                                                                                        │ 'node'   │ 'community cpu per publication (ms)' │ 151    │ ''      │ ''       │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴──────────┴──────────────────────────────────────┴────────┴─────────┴──────────┘
+  publisher: kubo rpc, challenge: none, burst: 1 (node) process: rss 224.48MB, heap after gc 67.68MB, cpu 997ms, event loop p99 76.48ms max 97.85ms, gc 14.7ms | community: rss 262.49MB, heap after gc 79.15MB, cpu 579ms, event loop p99 20.69ms max 21.5ms, gc 14.1ms, kubo rss {"community":100.41}MB
+  publisher: kubo rpc, challenge: none, burst: 1 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 84.7ms max 84.7ms, gc -ms, long tasks 99ms | community: rss 317.37MB, heap after gc 103.64MB, cpu 1499ms, event loop p99 88.41ms max 88.41ms, gc 65.3ms, kubo rss {"community":104.18}MB
+  publisher: kubo rpc, challenge: none, burst: 10 (node) process: rss 230.74MB, heap after gc 68.55MB, cpu 2252ms, event loop p99 14.11ms max 114.1ms, gc 58.7ms | community: rss 264.73MB, heap after gc 78.66MB, cpu 2294ms, event loop p99 15.02ms max 41.48ms, gc 83.5ms, kubo rss {"community":100.81}MB
+  publisher: kubo rpc, challenge: none, burst: 50 (node) process: rss 295.42MB, heap after gc 66.03MB, cpu 8121ms, event loop p99 11.26ms max 949.49ms, gc 376.5ms | community: rss 272.64MB, heap after gc 78.97MB, cpu 5898ms, event loop p99 12.51ms max 69.4ms, gc 228ms, kubo rss {"community":102.6}MB
+  publisher: kubo rpc, challenge: question, burst: 1 (node) process: rss 226.64MB, heap after gc 64.91MB, cpu 644ms, event loop p99 91.75ms max 91.75ms, gc 7.6ms | community: rss 259.07MB, heap after gc 79.17MB, cpu 182ms, event loop p99 13.23ms max 13.23ms, gc 8.1ms, kubo rss {"community":101.82}MB
+  publisher: kubo rpc, challenge: question, burst: 1 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 19.7ms max 19.7ms, gc -ms, long tasks 0ms | community: rss 317.09MB, heap after gc 103.79MB, cpu 210ms, event loop p99 12.12ms max 12.12ms, gc 2ms, kubo rss {"community":104.84}MB
+  publisher: kubo rpc, challenge: question, burst: 1 (cpu profiled) (node) process: rss 227.36MB, heap after gc 64.92MB, cpu 623ms, event loop p99 26.69ms max 76.87ms, gc 6.9ms | community: rss 287.94MB, heap after gc 95.35MB, cpu 660ms, event loop p99 122.62ms max 122.62ms, gc 24.7ms, kubo rss {"community":101.82}MB | cpu profile (342ms sampled): (idle) 225ms, @noble/curves 34ms, (node) 24ms, (native) 11ms, zod 10ms, node-forge 8ms
+  publisher: kubo rpc, challenge: question, burst: 10 (node) process: rss 231.08MB, heap after gc 64.61MB, cpu 2559ms, event loop p99 11.21ms max 120.06ms, gc 106.1ms | community: rss 286.72MB, heap after gc 96.38MB, cpu 1516ms, event loop p99 11.28ms max 34.01ms, gc 58.7ms, kubo rss {"community":101.83}MB
+  publisher: kubo rpc, challenge: question, burst: 50 (node) process: rss 259.45MB, heap after gc 62.98MB, cpu 6912ms, event loop p99 11.2ms max 710.41ms, gc 277ms | community: rss 259.45MB, heap after gc 98.03MB, cpu 1699ms, event loop p99 11.27ms max 51.94ms, gc 84.5ms, kubo rss {"community":91}MB
+  publisher: libp2p js client, challenge: none, burst: 1 (node) process: rss 295.53MB, heap after gc 114.56MB, cpu 3095ms, event loop p99 98.63ms max 1566.57ms, gc 66.2ms | community: rss 291.7MB, heap after gc 98.63MB, cpu 921ms, event loop p99 68.22ms max 68.22ms, gc 20.4ms, kubo rss {"community":96.59}MB
+  publisher: libp2p js client, challenge: none, burst: 1 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 126.1ms max 126.1ms, gc -ms, long tasks 296ms | community: rss 317.7MB, heap after gc 104.31MB, cpu 1508ms, event loop p99 96.01ms max 96.01ms, gc 66.2ms, kubo rss {"community":105.25}MB
+  publisher: libp2p js client, challenge: none, burst: 10 (node) process: rss 299.78MB, heap after gc 115.2MB, cpu 4648ms, event loop p99 11.24ms max 1559.23ms, gc 146.4ms | community: rss 300.78MB, heap after gc 98.54MB, cpu 3029ms, event loop p99 11.3ms max 65.04ms, gc 119.7ms, kubo rss {"community":104.04}MB
+  publisher: libp2p js client, challenge: none, burst: 10 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 36.7ms max 107.1ms, gc -ms, long tasks 346ms | community: rss 330.2MB, heap after gc 104.2MB, cpu 2274ms, event loop p99 19.48ms max 74.51ms, gc 108.3ms, kubo rss {"community":109.65}MB
+  publisher: libp2p js client, challenge: none, burst: 50 (node) process: rss 331.34MB, heap after gc 110.06MB, cpu 8216ms, event loop p99 11.37ms max 212.86ms, gc 323.8ms | community: rss 304.86MB, heap after gc 99.65MB, cpu 7511ms, event loop p99 11.55ms max 145.36ms, gc 312.9ms, kubo rss {"community":110.31}MB
+  publisher: libp2p js client, challenge: none, burst: 50 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 3.9ms max 292.4ms, gc -ms, long tasks 453ms | community: rss 420.18MB, heap after gc 104.84MB, cpu 4786ms, event loop p99 12.61ms max 140.38ms, gc 281.7ms, kubo rss {"community":113.55}MB
+  publisher: libp2p js client, challenge: question, burst: 1 (node) process: rss 292.36MB, heap after gc 111.63MB, cpu 2803ms, event loop p99 48.4ms max 48.4ms, gc 57.9ms | community: rss 254.64MB, heap after gc 99.67MB, cpu 202ms, event loop p99 12.78ms max 12.78ms, gc 10.8ms, kubo rss {"community":110.31}MB
+  publisher: libp2p js client, challenge: question, burst: 1 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 57.4ms max 57.4ms, gc -ms, long tasks 85ms | community: rss 269.06MB, heap after gc 104.69MB, cpu 189ms, event loop p99 12.71ms max 12.71ms, gc 12.2ms, kubo rss {"community":113.56}MB
+  publisher: libp2p js client, challenge: question, burst: 1 (cpu profiled) (node) process: rss 293.07MB, heap after gc 111.78MB, cpu 2836ms, event loop p99 53.74ms max 1596.98ms, gc 58.7ms | community: rss 259.51MB, heap after gc 100.48MB, cpu 438ms, event loop p99 27.57ms max 27.57ms, gc 11.2ms, kubo rss {"community":110.32}MB | cpu profile (331ms sampled): (idle) 201ms, @noble/curves 40ms, (node) 20ms, (garbage collector) 13ms, node-forge 10ms, (native) 9ms
+  publisher: libp2p js client, challenge: question, burst: 10 (node) process: rss 296.57MB, heap after gc 112.12MB, cpu 3676ms, event loop p99 16.61ms max 64.55ms, gc 83.9ms | community: rss 268.01MB, heap after gc 101.44MB, cpu 589ms, event loop p99 11.3ms max 31.69ms, gc 19.5ms, kubo rss {"community":110.46}MB
+  publisher: libp2p js client, challenge: question, burst: 10 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 106.7ms max 106.7ms, gc -ms, long tasks 144ms | community: rss 278.1MB, heap after gc 105.58MB, cpu 650ms, event loop p99 29.21ms max 30.47ms, gc 33ms, kubo rss {"community":113.57}MB
+  publisher: libp2p js client, challenge: question, burst: 10 (cpu profiled) (node) process: rss 301.6MB, heap after gc 112.41MB, cpu 3449ms, event loop p99 18.55ms max 1583.35ms, gc 71.7ms | community: rss 269.48MB, heap after gc 102.47MB, cpu 1232ms, event loop p99 10.93ms max 33.91ms, gc 26.6ms, kubo rss {"community":106.63}MB | cpu profile (20458ms sampled): (idle) 20123ms, @noble/curves 109ms, (node) 45ms, (garbage collector) 35ms, node-forge 30ms, (native) 24ms
+  publisher: libp2p js client, challenge: question, burst: 50 (node) process: rss 323.12MB, heap after gc 107.47MB, cpu 7709ms, event loop p99 11.37ms max 1562.38ms, gc 307.4ms | community: rss 294.84MB, heap after gc 103.67MB, cpu 3320ms, event loop p99 11.29ms max 125.7ms, gc 147.6ms, kubo rss {"community":107.24}MB
+  publisher: libp2p js client, challenge: question, burst: 50 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 100ms max 279.3ms, gc -ms, long tasks 250ms | community: rss 309.25MB, heap after gc 108.15MB, cpu 2226ms, event loop p99 18.35ms max 147.59ms, gc 69.7ms, kubo rss {"community":114.49}MB
+  publisher: kubo rpc, challenge: none, burst: 50, same author (node) process: rss 318.68MB, heap after gc 66.07MB, cpu 8614ms, event loop p99 11.27ms max 797.97ms, gc 473.6ms | community: rss 313.96MB, heap after gc 103.41MB, cpu 10268ms, event loop p99 14.67ms max 116.79ms, gc 488.3ms, kubo rss {"community":111.36}MB
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┬──────────┬───────────────────┬────────┬─────────┬─────────┐
+│ (index)                                                                                                         │ runtime  │ benchmark         │ median │ average │ success │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼──────────┼───────────────────┼────────┼─────────┼─────────┤
+│ FETCH IPNS                                                                                                      │          │                   │        │         │         │
+│                                                                                                                 │          │                   │        │         │         │
+│                                                                                                                 │          │                   │        │         │         │
+│ https://ipfsgateway.xyz (possibly not cached) [environment-dependent]                                           │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.032  │ 0.03    │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│ https://ipfsgateway.xyz [environment-dependent]                                                                 │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.031  │ 0.031   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.03   │ 0.029   │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│ https://gateway.plebpubsub.xyz [environment-dependent]                                                          │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.03   │ 0.031   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.03   │ 0.03    │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│ https://gateway.forumindex.com [environment-dependent]                                                          │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.03   │ 0.03    │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│ https://ipfsgateway.xyz, https://gateway.plebpubsub.xyz, https://gateway.forumindex.com [environment-dependent] │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.036  │ 0.037   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.033  │ 0.033   │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ NaN    │ NaN     │ '0/28'  │
+│ libp2p js client [environment-dependent]                                                                        │          │                   │        │         │         │
+│                                                                                                                 │ 'node'   │ 'resolve address' │ 0.069  │ 0.066   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipns'      │ 1.571  │ 1.676   │ '28/28' │
+│                                                                                                                 │ 'node'   │ 'fetch ipfs'      │ 3.063  │ 3.332   │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'resolve address' │ 0.046  │ 0.046   │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipns'      │ 1.108  │ 1.28    │ '28/28' │
+│                                                                                                                 │ 'chrome' │ 'fetch ipfs'      │ 2.707  │ 2.876   │ '28/28' │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────┴──────────┴───────────────────┴────────┴─────────┴─────────┘
+  https://ipfsgateway.xyz (possibly not cached) (node) process: rss 253.65MB, heap after gc 86.71MB, cpu 1480ms, event loop p99 12.16ms max 58.06ms, gc 30.3ms
+  https://ipfsgateway.xyz (possibly not cached) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 6.7ms max 141.6ms, gc -ms, long tasks 213ms
+  https://ipfsgateway.xyz (node) process: rss 253.2MB, heap after gc 86.82MB, cpu 1507ms, event loop p99 11.78ms max 64.13ms, gc 30.2ms
+  https://ipfsgateway.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 3.9ms max 152ms, gc -ms, long tasks 220ms
+  https://gateway.plebpubsub.xyz (node) process: rss 254MB, heap after gc 86.72MB, cpu 1570ms, event loop p99 12.11ms max 68.35ms, gc 39.6ms
+  https://gateway.plebpubsub.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.7ms max 150.4ms, gc -ms, long tasks 217ms
+  https://gateway.forumindex.com (node) process: rss 252.74MB, heap after gc 86.79MB, cpu 1550ms, event loop p99 11.79ms max 67.31ms, gc 31.9ms
+  https://gateway.forumindex.com (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 2.9ms max 171.9ms, gc -ms, long tasks 223ms
+  https://ipfsgateway.xyz, https://gateway.plebpubsub.xyz, https://gateway.forumindex.com (node) process: rss 272.1MB, heap after gc 87.51MB, cpu 2100ms, event loop p99 12.31ms max 143.26ms, gc 45.5ms
+  https://ipfsgateway.xyz, https://gateway.plebpubsub.xyz, https://gateway.forumindex.com (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 2.7ms max 160.3ms, gc -ms, long tasks 240ms
+  libp2p js client (node) process: rss 500.11MB, heap after gc 163.23MB, cpu 8343ms, event loop p99 136.84ms max 396.36ms, gc 306.2ms
+  libp2p js client (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 149.6ms max 249.3ms, gc -ms, long tasks 450ms
+┌────────────────────────────────────────────────────────────────────────────┬──────────┬─────────────────────────────┬─────────────────────────────────────────────────┬─────────┬─────────┐
+│ (index)                                                                    │ runtime  │ benchmark                   │ median                                          │ average │ success │
+├────────────────────────────────────────────────────────────────────────────┼──────────┼─────────────────────────────┼─────────────────────────────────────────────────┼─────────┼─────────┤
+│ FETCH COMMENT                                                              │          │                             │                                                 │         │         │
+│                                                                            │          │                             │                                                 │         │         │
+│                                                                            │          │                             │                                                 │         │         │
+│ ipfsgateway.xyz (1 post) [environment-dependent]                           │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ ipfsgateway.xyz (1 reply) [environment-dependent]                          │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ ipfsgateway.xyz (1 sub, 5 posts, 5 replies) [environment-dependent]        │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ ipfsgateway.xyz (10 subs, 5 posts, 5 replies) [environment-dependent]      │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ libp2p js client (1 post) [environment-dependent]                          │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ libp2p js client (1 reply) [environment-dependent]                         │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ libp2p js client (1 sub, 5 posts, 5 replies) [environment-dependent]       │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│ libp2p js client (10 subs, 5 posts, 5 replies) [environment-dependent]     │          │                             │                                                 │         │         │
+│                                                                            │ 'node'   │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'node'   │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'node'   │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'error'                     │ 'cell exited (code 1) without writing a report' │ ''      │ ''      │
+│                                                                            │ 'chrome' │ 'fetch comment ipfs'        │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'resolve community address' │ NaN                                             │ NaN     │ '0/0'   │
+│                                                                            │ 'chrome' │ 'fetch comment update'      │ NaN                                             │ NaN     │ '0/0'   │
+└────────────────────────────────────────────────────────────────────────────┴──────────┴─────────────────────────────┴─────────────────────────────────────────────────┴─────────┴─────────┘
+┌──────────────────────────────────────────────────────────────────┬──────────┬───────────────────┬────────┬─────────┬─────────┐
+│ (index)                                                          │ runtime  │ benchmark         │ median │ average │ success │
+├──────────────────────────────────────────────────────────────────┼──────────┼───────────────────┼────────┼─────────┼─────────┤
+│ RESOLVE ADDRESSES                                                │          │                   │        │         │         │
+│                                                                  │          │                   │        │         │         │
+│                                                                  │          │                   │        │         │         │
+│ https://ethrpc.xyz (possibly not cached) [environment-dependent] │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.03   │ 0.029   │ '28/28' │
+│ https://ethrpc.xyz [environment-dependent]                       │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.031   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.033  │ 0.032   │ '28/28' │
+│ wss://ethrpc.xyz (possibly not cached) [environment-dependent]   │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.03   │ 0.029   │ '28/28' │
+│ wss://ethrpc.xyz [environment-dependent]                         │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.031   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.034  │ 0.033   │ '28/28' │
+│ https://ethrpc.xyz, viem, ethers.js [environment-dependent]      │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.032  │ 0.032   │ '28/28' │
+│ viem [environment-dependent]                                     │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.032   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.033  │ 0.031   │ '28/28' │
+│ ethers.js [environment-dependent]                                │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.028  │ 0.028   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.029  │ 0.028   │ '28/28' │
+│ https://solrpc.xyz [environment-dependent]                       │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.042  │ 0.042   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.03   │ 0.03    │ '28/28' │
+│ wss://solrpc.xyz (wss not implemented) [environment-dependent]   │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.032  │ 0.032   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.03   │ 0.03    │ '28/28' │
+│ web3.js [environment-dependent]                                  │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.027  │ 0.028   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.03   │ 0.03    │ '28/28' │
+│ https://solrpc.xyz, web3.js [environment-dependent]              │          │                   │        │         │         │
+│                                                                  │ 'node'   │ 'resolve address' │ 0.031  │ 0.031   │ '28/28' │
+│                                                                  │ 'chrome' │ 'resolve address' │ 0.034  │ 0.033   │ '28/28' │
+└──────────────────────────────────────────────────────────────────┴──────────┴───────────────────┴────────┴─────────┴─────────┘
+  https://ethrpc.xyz (possibly not cached) (node) process: rss 209.58MB, heap after gc 60.66MB, cpu 90ms, event loop p99 -ms max -ms, gc 0ms
+  https://ethrpc.xyz (possibly not cached) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.3ms max 0.3ms, gc -ms, long tasks 0ms
+  https://ethrpc.xyz (node) process: rss 208.74MB, heap after gc 60.64MB, cpu 92ms, event loop p99 -ms max -ms, gc 0ms
+  https://ethrpc.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.3ms max 0.3ms, gc -ms, long tasks 0ms
+  wss://ethrpc.xyz (possibly not cached) (node) process: rss 209.44MB, heap after gc 60.65MB, cpu 90ms, event loop p99 -ms max -ms, gc 0ms
+  wss://ethrpc.xyz (possibly not cached) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.5ms max 0.5ms, gc -ms, long tasks 0ms
+  wss://ethrpc.xyz (node) process: rss 205.86MB, heap after gc 60.66MB, cpu 90ms, event loop p99 -ms max -ms, gc 0ms
+  wss://ethrpc.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.2ms max 0.2ms, gc -ms, long tasks 0ms
+  https://ethrpc.xyz, viem, ethers.js (node) process: rss 205.46MB, heap after gc 60.67MB, cpu 90ms, event loop p99 -ms max -ms, gc 0ms
+  https://ethrpc.xyz, viem, ethers.js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.2ms max 0.2ms, gc -ms, long tasks 0ms
+  viem (node) process: rss 205.24MB, heap after gc 60.64MB, cpu 89ms, event loop p99 -ms max -ms, gc 0ms
+  viem (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 0.1ms, gc -ms, long tasks 0ms
+  ethers.js (node) process: rss 208.9MB, heap after gc 60.47MB, cpu 89ms, event loop p99 -ms max -ms, gc 0ms
+  ethers.js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 5.2ms max 5.2ms, gc -ms, long tasks 0ms
+  https://solrpc.xyz (node) process: rss 208.56MB, heap after gc 60.66MB, cpu 86ms, event loop p99 -ms max -ms, gc 0ms
+  https://solrpc.xyz (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 2.2ms max 2.2ms, gc -ms, long tasks 0ms
+  wss://solrpc.xyz (wss not implemented) (node) process: rss 204.78MB, heap after gc 60.65MB, cpu 93ms, event loop p99 -ms max -ms, gc 0ms
+  wss://solrpc.xyz (wss not implemented) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 3.7ms max 3.7ms, gc -ms, long tasks 0ms
+  web3.js (node) process: rss 208MB, heap after gc 60.48MB, cpu 85ms, event loop p99 -ms max -ms, gc 0ms
+  web3.js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.6ms max 0.6ms, gc -ms, long tasks 0ms
+  https://solrpc.xyz, web3.js (node) process: rss 209.37MB, heap after gc 60.64MB, cpu 89ms, event loop p99 -ms max -ms, gc 0ms
+  https://solrpc.xyz, web3.js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.2ms max 0.2ms, gc -ms, long tasks 0ms
+┌────────────────────────────────────────────────┬──────────┬───────────────────┬────────┬─────────┬─────────┐
+│ (index)                                        │ runtime  │ benchmark         │ median │ average │ success │
+├────────────────────────────────────────────────┼──────────┼───────────────────┼────────┼─────────┼─────────┤
+│ LOAD COMMUNITIES                               │          │                   │        │         │         │
+│                                                │          │                   │        │         │         │
+│                                                │          │                   │        │         │         │
+│ libp2pjs concurrency=1 [environment-dependent] │          │                   │        │         │         │
+│                                                │ 'node'   │ 'resolve address' │ 0.002  │ 0.002   │ '68/68' │
+│                                                │ 'node'   │ 'fetch ipns'      │ 0.042  │ 0.047   │ '68/68' │
+│                                                │ 'node'   │ 'fetch ipfs'      │ NaN    │ NaN     │ '0/68'  │
+│                                                │ 'node'   │ 'total load time' │ 0.107  │ 0.161   │ '68/68' │
+│                                                │ 'chrome' │ 'resolve address' │ 0.001  │ 0.001   │ '68/68' │
+│                                                │ 'chrome' │ 'fetch ipns'      │ 0.039  │ 0.042   │ '68/68' │
+│                                                │ 'chrome' │ 'fetch ipfs'      │ NaN    │ NaN     │ '0/68'  │
+│                                                │ 'chrome' │ 'total load time' │ 0.106  │ 0.154   │ '68/68' │
+│ libp2pjs concurrency=4 [environment-dependent] │          │                   │        │         │         │
+│                                                │ 'node'   │ 'resolve address' │ 0.002  │ 0.003   │ '68/68' │
+│                                                │ 'node'   │ 'fetch ipns'      │ 0.088  │ 0.12    │ '68/68' │
+│                                                │ 'node'   │ 'fetch ipfs'      │ NaN    │ NaN     │ '0/68'  │
+│                                                │ 'node'   │ 'total load time' │ 0.148  │ 0.2     │ '68/68' │
+│                                                │ 'chrome' │ 'resolve address' │ 0.001  │ 0.002   │ '68/68' │
+│                                                │ 'chrome' │ 'fetch ipns'      │ 0.065  │ 0.108   │ '68/68' │
+│                                                │ 'chrome' │ 'fetch ipfs'      │ NaN    │ NaN     │ '0/68'  │
+│                                                │ 'chrome' │ 'total load time' │ 0.268  │ 0.355   │ '68/68' │
+└────────────────────────────────────────────────┴──────────┴───────────────────┴────────┴─────────┴─────────┘
+  libp2pjs concurrency=1 (node): loaded 68/68 attempted (68 discovered)
+    final peers: 4 (browser-usable=2) {"wss":2,"tcp":2}
+    denied non-browser dials: 0 {}
+    phase breakdown: fetching-ipfs=7.76s(72%) fetching-ipns=3.03s(28%)
+  libp2pjs concurrency=1 (chrome): loaded 68/68 attempted (68 discovered)
+    final peers: 4 (browser-usable=4) {"wss":4}
+    denied non-browser dials: 0 {}
+    phase breakdown: fetching-ipfs=7.62s(73%) fetching-ipns=2.77s(27%)
+  libp2pjs concurrency=4 (node): loaded 68/68 attempted (68 discovered)
+    final peers: 3 (browser-usable=1) {"wss":1,"tcp":2}
+    denied non-browser dials: 0 {}
+    phase breakdown: fetching-ipns=7.91s(59%) fetching-ipfs=5.45s(41%)
+  libp2pjs concurrency=4 (chrome): loaded 68/68 attempted (68 discovered)
+    final peers: 4 (browser-usable=4) {"wss":4}
+    denied non-browser dials: 0 {}
+    phase breakdown: fetching-ipfs=16.83s(70%) fetching-ipns=7.20s(30%)
+  libp2pjs concurrency=1 (node) process: rss 487.01MB, heap after gc 148.17MB, cpu 9302ms, event loop p99 45.84ms max 92.08ms, gc 369.4ms
+  libp2pjs concurrency=1 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 55.5ms max 110.7ms, gc -ms, long tasks 659ms
+  libp2pjs concurrency=4 (node) process: rss 471.77MB, heap after gc 146.72MB, cpu 7119ms, event loop p99 79.1ms max 85.46ms, gc 264.6ms
+  libp2pjs concurrency=4 (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 77.4ms max 79.6ms, gc -ms, long tasks 569ms
+┌─────────────────────────────────────────────────────────────────────────────┬──────────┬──────────────┬────────┬─────────┬─────────┐
+│ (index)                                                                     │ runtime  │ benchmark    │ median │ average │ success │
+├─────────────────────────────────────────────────────────────────────────────┼──────────┼──────────────┼────────┼─────────┼─────────┤
+│ GATEWAY FETCH IPNS                                                          │          │              │        │         │         │
+│                                                                             │          │              │        │         │         │
+│                                                                             │          │              │        │         │         │
+│ https://ipfsgateway.xyz (gateway fetch only) [environment-dependent]        │          │              │        │         │         │
+│                                                                             │ 'node'   │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+│                                                                             │ 'chrome' │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+│ https://gateway.plebpubsub.xyz (gateway fetch only) [environment-dependent] │          │              │        │         │         │
+│                                                                             │ 'node'   │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+│                                                                             │ 'chrome' │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+│ https://gateway.forumindex.com (gateway fetch only) [environment-dependent] │          │              │        │         │         │
+│                                                                             │ 'node'   │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+│                                                                             │ 'chrome' │ 'fetch ipns' │ NaN    │ NaN     │ '0/28'  │
+└─────────────────────────────────────────────────────────────────────────────┴──────────┴──────────────┴────────┴─────────┴─────────┘
+  https://ipfsgateway.xyz (gateway fetch only) (node) process: rss 91.28MB, heap after gc 12.38MB, cpu 202ms, event loop p99 42.86ms max 42.86ms, gc 1.4ms
+  https://ipfsgateway.xyz (gateway fetch only) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.1ms max 0.1ms, gc -ms, long tasks 0ms
+  https://gateway.plebpubsub.xyz (gateway fetch only) (node) process: rss 81.9MB, heap after gc 12.58MB, cpu 214ms, event loop p99 41.29ms max 41.29ms, gc 1.5ms
+  https://gateway.plebpubsub.xyz (gateway fetch only) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.5ms max 0.5ms, gc -ms, long tasks 0ms
+  https://gateway.forumindex.com (gateway fetch only) (node) process: rss 82.2MB, heap after gc 12.58MB, cpu 233ms, event loop p99 36.21ms max 36.21ms, gc 1.5ms
+  https://gateway.forumindex.com (gateway fetch only) (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 0.4ms max 0.4ms, gc -ms, long tasks 0ms
+┌─────────────────────┬──────────┬───────────────────────────┬────────┬─────────┬─────────┐
+│ (index)             │ runtime  │ benchmark                 │ median │ average │ success │
+├─────────────────────┼──────────┼───────────────────────────┼────────┼─────────┼─────────┤
+│ IMPORT TIME         │          │                           │        │         │         │
+│                     │          │                           │        │         │         │
+│                     │          │                           │        │         │         │
+│ @pkcprotocol/pkc-js │          │                           │        │         │         │
+│                     │ 'node'   │ 'cold import (s)'         │ 0.629  │ 0.631   │ '10/10' │
+│                     │ 'node'   │ 'warm import (s)'         │ 0.471  │ 0.469   │ '10/10' │
+│                     │ 'node'   │ 'median cold import (s)'  │ 0.629  │ ''      │ ''      │
+│                     │ 'node'   │ 'median warm import (s)'  │ 0.471  │ ''      │ ''      │
+│                     │ 'node'   │ 'median node startup (s)' │ 0.026  │ ''      │ ''      │
+│                     │ 'node'   │ 'loaded modules'          │ 502    │ ''      │ ''      │
+│                     │ 'node'   │ 'packed tarball (MB)'     │ 4.19   │ ''      │ ''      │
+│                     │ 'node'   │ 'unpacked (MB)'           │ 21.52  │ ''      │ ''      │
+│                     │ 'node'   │ 'tarball files'           │ 1345   │ ''      │ ''      │
+│                     │ 'chrome' │ 'browser import (s)'      │ 1.73   │ 1.73    │ '1/1'   │
+└─────────────────────┴──────────┴───────────────────────────┴────────┴─────────┴─────────┘
+  @pkcprotocol/pkc-js (node) process: rss 82.83MB, heap after gc 12.1MB, cpu 520ms, event loop p99 11.94ms max 13ms, gc 10.8ms
+  @pkcprotocol/pkc-js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 2.8ms max 2.8ms, gc -ms, long tasks 0ms
+┌──────────────────────────────────────────────────┬─────────┬─────────────────────────────┬────────┬─────────┬─────────┐
+│ (index)                                          │ runtime │ benchmark                   │ median │ average │ success │
+├──────────────────────────────────────────────────┼─────────┼─────────────────────────────┼────────┼─────────┼─────────┤
+│ SEEDED BOARD                                     │         │                             │        │         │         │
+│                                                  │         │                             │        │         │         │
+│                                                  │         │                             │        │         │         │
+│ board S, default sorts                           │         │                             │        │         │         │
+│                                                  │ 'node'  │ 'create community (s)'      │ 0.099  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start (s)'                 │ 42.816 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start to first update (s)' │ 54.118 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.955  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'median post to record (s)' │ 1.156  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'post to record (s)'        │ 1.143  │ 1.105   │ '4/4'   │
+│ board S, default sorts (cpu profiled)            │         │                             │        │         │         │
+│                                                  │ 'node'  │ 'create community (s)'      │ 0.085  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start (s)'                 │ 42.978 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start to first update (s)' │ 54.978 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.953  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'median post to record (s)' │ 1.266  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'post to record (s)'        │ 1.25   │ 1.186   │ '4/4'   │
+│ board S, posts: active only                      │         │                             │        │         │         │
+│                                                  │ 'node'  │ 'create community (s)'      │ 0.074  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start (s)'                 │ 42.234 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start to first update (s)' │ 53.136 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.542  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'median post to record (s)' │ 0.752  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.67  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'settings edit (s)'         │ 0.011  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'post to record (s)'        │ 0.736  │ 0.702   │ '4/4'   │
+│ board S, posts: hot only, replies: best only     │         │                             │        │         │         │
+│                                                  │ 'node'  │ 'create community (s)'      │ 0.076  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start (s)'                 │ 42.172 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'start to first update (s)' │ 52.958 │ ''      │ ''      │
+│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.554  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'median post to record (s)' │ 0.755  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.67  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
+│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'settings edit (s)'         │ 0.011  │ ''      │ ''      │
+│                                                  │ 'node'  │ 'post to record (s)'        │ 0.753  │ 0.709   │ '4/4'   │
+└──────────────────────────────────────────────────┴─────────┴─────────────────────────────┴────────┴─────────┴─────────┘
+  board S, default sorts (node) process: rss 939.98MB, heap after gc 80.17MB, cpu 66740ms, event loop p99 85.07ms max 670.04ms, gc 2880.7ms
+  board S, default sorts (cpu profiled) (node) process: rss 931.82MB, heap after gc 81.6MB, cpu 72940ms, event loop p99 92.14ms max 677.38ms, gc 3019.4ms | cpu profile (65275ms sampled): (node) 15145ms, (idle) 9932ms, (native) 7797ms, @pkcprotocol/pkc-js 7673ms, @noble/curves 4405ms, (garbage collector) 3392ms
+  board S, posts: active only (node) process: rss 684.01MB, heap after gc 79.92MB, cpu 65333ms, event loop p99 52.69ms max 680ms, gc 2508ms
+  board S, posts: hot only, replies: best only (node) process: rss 695.13MB, heap after gc 79.87MB, cpu 64977ms, event loop p99 53.18ms max 656.41ms, gc 2457.6ms
+┌──────────────────────────────────────────────┐
+│ (index)                                      │
+├──────────────────────────────────────────────┤
+│ RPC COMMUNITY LIST                           │
+│                                              │
+│                                              │
+│ 10 communities, 20 posts each                │
+│ 10 communities, 20 posts each (cpu profiled) │
+└──────────────────────────────────────────────┘
+  10 communities, 20 posts each (node) process: rss 330.72MB, heap after gc 66.1MB, cpu 11732ms, event loop p99 16.57ms max 122.42ms, gc 247.9ms
+  10 communities, 20 posts each (cpu profiled) (node) process: rss 264.03MB, heap after gc 59.43MB, cpu 14066ms, event loop p99 19.43ms max 125.96ms, gc 319.6ms | cpu profile (14032ms sampled): (idle) 2935ms, (node) 2458ms, @noble/curves 2420ms, @pkcprotocol/pkc-js 1230ms, (native) 768ms, zod 529ms
