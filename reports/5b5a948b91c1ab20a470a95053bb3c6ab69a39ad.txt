@@ -676,63 +676,75 @@
 └─────────────────────┴──────────┴───────────────────────────┴────────┴─────────┴─────────┘
   @pkcprotocol/pkc-js (node) process: rss 83.6MB, heap after gc 12.1MB, cpu 385ms, event loop p99 11.43ms max 13.07ms, gc 8.6ms
   @pkcprotocol/pkc-js (chrome) process: rss -MB, heap after gc -MB, cpu -ms, event loop p99 1.8ms max 1.8ms, gc -ms, long tasks 0ms
-┌──────────────────────────────────────────────────┬─────────┬─────────────────────────────┬────────┬─────────┬─────────┐
-│ (index)                                          │ runtime │ benchmark                   │ median │ average │ success │
-├──────────────────────────────────────────────────┼─────────┼─────────────────────────────┼────────┼─────────┼─────────┤
-│ SEEDED BOARD                                     │         │                             │        │         │         │
-│                                                  │         │                             │        │         │         │
-│                                                  │         │                             │        │         │         │
-│ board S, default sorts                           │         │                             │        │         │         │
-│                                                  │ 'node'  │ 'create community (s)'      │ 0.074  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start (s)'                 │ 45.761 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start to first update (s)' │ 54.984 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.788  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'median post to record (s)' │ 1.061  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'post to record (s)'        │ 1.056  │ 0.991   │ '4/4'   │
-│ board S, default sorts (cpu profiled)            │         │                             │        │         │         │
-│                                                  │ 'node'  │ 'create community (s)'      │ 0.062  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start (s)'                 │ 39.099 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start to first update (s)' │ 48.519 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.876  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'median post to record (s)' │ 1.046  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'post to record (s)'        │ 1.022  │ 0.994   │ '4/4'   │
-│ board S, posts: active only                      │         │                             │        │         │         │
-│                                                  │ 'node'  │ 'create community (s)'      │ 0.056  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start (s)'                 │ 38.917 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start to first update (s)' │ 47.907 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.463  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'median post to record (s)' │ 0.71   │ ''      │ ''      │
-│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.67  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'settings edit (s)'         │ 0.011  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'post to record (s)'        │ 0.679  │ 0.637   │ '4/4'   │
-│ board S, posts: hot only, replies: best only     │         │                             │        │         │         │
-│                                                  │ 'node'  │ 'create community (s)'      │ 0.057  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start (s)'                 │ 39.188 │ ''      │ ''      │
-│                                                  │ 'node'  │ 'start to first update (s)' │ 47.76  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'first post to record (s)'  │ 0.462  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'median post to record (s)' │ 0.716  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'db size (MB)'              │ 51.83  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.68  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture posts'             │ 300    │ ''      │ ''      │
-│                                                  │ 'node'  │ 'fixture comments'          │ 15874  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'settings edit (s)'         │ 0.011  │ ''      │ ''      │
-│                                                  │ 'node'  │ 'post to record (s)'        │ 0.682  │ 0.636   │ '4/4'   │
-└──────────────────────────────────────────────────┴─────────┴─────────────────────────────┴────────┴─────────┴─────────┘
+┌─────────────────────────────────────────────────────────────┬─────────┬─────────────────────────────┬─────────┬─────────┬─────────┐
+│ (index)                                                     │ runtime │ benchmark                   │ median  │ average │ success │
+├─────────────────────────────────────────────────────────────┼─────────┼─────────────────────────────┼─────────┼─────────┼─────────┤
+│ SEEDED BOARD                                                │         │                             │         │         │         │
+│                                                             │         │                             │         │         │         │
+│                                                             │         │                             │         │         │         │
+│ board S, default sorts                                      │         │                             │         │         │         │
+│                                                             │ 'node'  │ 'create community (s)'      │ 0.074   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start (s)'                 │ 45.761  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start to first update (s)' │ 54.984  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'first post to record (s)'  │ 0.788   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'median post to record (s)' │ 1.061   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'db size (MB)'              │ 51.83   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture posts'             │ 300     │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture comments'          │ 15874   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'post to record (s)'        │ 1.056   │ 0.991   │ '4/4'   │
+│ board S, default sorts (cpu profiled)                       │         │                             │         │         │         │
+│                                                             │ 'node'  │ 'create community (s)'      │ 0.062   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start (s)'                 │ 39.099  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start to first update (s)' │ 48.519  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'first post to record (s)'  │ 0.876   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'median post to record (s)' │ 1.046   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'db size (MB)'              │ 51.83   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'ipfs repo growth (MB)'     │ 127.22  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture posts'             │ 300     │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture comments'          │ 15874   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'post to record (s)'        │ 1.022   │ 0.994   │ '4/4'   │
+│ board S, posts: active only                                 │         │                             │         │         │         │
+│                                                             │ 'node'  │ 'create community (s)'      │ 0.056   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start (s)'                 │ 38.917  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start to first update (s)' │ 47.907  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'first post to record (s)'  │ 0.463   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'median post to record (s)' │ 0.71    │ ''      │ ''      │
+│                                                             │ 'node'  │ 'db size (MB)'              │ 51.83   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.67   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture posts'             │ 300     │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture comments'          │ 15874   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'settings edit (s)'         │ 0.011   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'post to record (s)'        │ 0.679   │ 0.637   │ '4/4'   │
+│ board S, posts: hot only, replies: best only                │         │                             │         │         │         │
+│                                                             │ 'node'  │ 'create community (s)'      │ 0.057   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start (s)'                 │ 39.188  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start to first update (s)' │ 47.76   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'first post to record (s)'  │ 0.462   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'median post to record (s)' │ 0.716   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'db size (MB)'              │ 51.83   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'ipfs repo growth (MB)'     │ 73.68   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture posts'             │ 300     │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture comments'          │ 15874   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'settings edit (s)'         │ 0.011   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'post to record (s)'        │ 0.682   │ 0.636   │ '4/4'   │
+│ board M, default sorts                                      │         │                             │         │         │         │
+│                                                             │ 'node'  │ 'create community (s)'      │ 0.099   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start (s)'                 │ 339.019 │ ''      │ ''      │
+│                                                             │ 'node'  │ 'start to first update (s)' │ 403.609 │ ''      │ ''      │
+│                                                             │ 'node'  │ 'first post to record (s)'  │ 5.866   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'median post to record (s)' │ 6.316   │ ''      │ ''      │
+│                                                             │ 'node'  │ 'db size (MB)'              │ 333.51  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'ipfs repo growth (MB)'     │ 1674.4  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture posts'             │ 2000    │ ''      │ ''      │
+│                                                             │ 'node'  │ 'fixture comments'          │ 108453  │ ''      │ ''      │
+│                                                             │ 'node'  │ 'post to record (s)'        │ 6.252   │ 9.429   │ '4/4'   │
+└─────────────────────────────────────────────────────────────┴─────────┴─────────────────────────────┴─────────┴─────────┴─────────┘
   board S, default sorts (node) process: rss 945.66MB, heap after gc 77.42MB, cpu 54102ms, event loop p99 68.88ms max 765.98ms, gc 2888ms
   board S, default sorts (cpu profiled) (node) process: rss 951.64MB, heap after gc 78.96MB, cpu 57938ms, event loop p99 85.98ms max 747.11ms, gc 2981.7ms | cpu profile (58304ms sampled): (idle) 13767ms, (node) 10992ms, (native) 7000ms, @pkcprotocol/pkc-js 6383ms, @noble/curves 3483ms, (garbage collector) 3258ms
   board S, posts: active only (node) process: rss 734MB, heap after gc 77.36MB, cpu 52670ms, event loop p99 52.3ms max 761.79ms, gc 2586.6ms
   board S, posts: hot only, replies: best only (node) process: rss 703.48MB, heap after gc 77.2MB, cpu 52179ms, event loop p99 57.44ms max 760.74ms, gc 2577.8ms
+  board M, default sorts (node) process: rss 3082.61MB, heap after gc 212.41MB, cpu 383978ms, event loop p99 57.02ms max 6371.15ms, gc 25791ms
 ┌──────────────────────────────────────────────┐
 │ (index)                                      │
 ├──────────────────────────────────────────────┤
@@ -744,3 +756,36 @@
 └──────────────────────────────────────────────┘
   10 communities, 20 posts each (node) process: rss 336.66MB, heap after gc 62.65MB, cpu 9913ms, event loop p99 47.42ms max 197.66ms, gc 250.7ms
   10 communities, 20 posts each (cpu profiled) (node) process: rss 261.35MB, heap after gc 56.24MB, cpu 11939ms, event loop p99 14.8ms max 337.38ms, gc 303.5ms | cpu profile (23445ms sampled): (idle) 14167ms, (node) 2029ms, @noble/curves 1820ms, @pkcprotocol/pkc-js 1117ms, (native) 669ms, zod 446ms
+┌───────────────────────────────────────────────────┬─────────┬────────────────────────────────────┬────────┬─────────┬─────────┐
+│ (index)                                           │ runtime │ benchmark                          │ median │ average │ success │
+├───────────────────────────────────────────────────┼─────────┼────────────────────────────────────┼────────┼─────────┼─────────┤
+│ SOAK                                              │         │                                    │        │         │         │
+│                                                   │         │                                    │        │         │         │
+│                                                   │         │                                    │        │         │         │
+│ 30 minutes, 30 publications/minute                │         │                                    │        │         │         │
+│                                                   │ 'node'  │ 'publications'                     │ 901    │ ''      │ ''      │
+│                                                   │ 'node'  │ 'failed publications'              │ 0      │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap after gc start (MB)'         │ 50.18  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'rss start (MB)'                   │ 197.47 │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap after gc end (MB)'           │ 64.48  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'rss end (MB)'                     │ 562.75 │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap growth per publication (B)'  │ 15485  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'median post to record (s)'        │ 0.188  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'repo gc (s)'                      │ 3.507  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'post to record after repo gc (s)' │ 0.489  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'delete (s)'                       │ 6.151  │ ''      │ ''      │
+│ 30 minutes, 30 publications/minute (cpu profiled) │         │                                    │        │         │         │
+│                                                   │ 'node'  │ 'publications'                     │ 900    │ ''      │ ''      │
+│                                                   │ 'node'  │ 'failed publications'              │ 0      │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap after gc start (MB)'         │ 52     │ ''      │ ''      │
+│                                                   │ 'node'  │ 'rss start (MB)'                   │ 205.89 │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap after gc end (MB)'           │ 65.9   │ ''      │ ''      │
+│                                                   │ 'node'  │ 'rss end (MB)'                     │ 620.28 │ ''      │ ''      │
+│                                                   │ 'node'  │ 'heap growth per publication (B)'  │ 14884  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'median post to record (s)'        │ 0.189  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'repo gc (s)'                      │ 2.982  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'post to record after repo gc (s)' │ 0.514  │ ''      │ ''      │
+│                                                   │ 'node'  │ 'delete (s)'                       │ 4.613  │ ''      │ ''      │
+└───────────────────────────────────────────────────┴─────────┴────────────────────────────────────┴────────┴─────────┴─────────┘
+  30 minutes, 30 publications/minute (node) process: rss 599.31MB, heap after gc 62.53MB, cpu 286390ms, event loop p99 26.33ms max 306.97ms, gc 24621.6ms
+  30 minutes, 30 publications/minute (cpu profiled) (node) process: rss 661.87MB, heap after gc 64.2MB, cpu 339014ms, event loop p99 28.62ms max 254.8ms, gc 27203.9ms | cpu profile (1812289ms sampled): (idle) 1642369ms, cborg 30893ms, (garbage collector) 29242ms, @pkcprotocol/pkc-js 23585ms, (node) 18835ms, (native) 14904ms
