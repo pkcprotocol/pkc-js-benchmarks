@@ -23,8 +23,8 @@ const benchmarkOptions: CommunityListBenchmarkOptions = {
     httpRoutersOptions: [
       'https://routing.lol',
       'https://peers.pleb.bot',
-      'https://peers.plebpubsub.xyz',
-      'https://peers.forumindex.com',
+      'https://routerofbitsocial.xyz',
+      'https://bsotracker.online',
     ],
     chainProviders: {eth: {urls: ['wss://ethrpc.xyz'], chainId: 1}},
     resolveAuthorAddresses: false,
