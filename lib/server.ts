@@ -34,7 +34,7 @@ try {
 
 const pkc = await PKC(
   buildPkcOptions({
-    ipfsGatewayUrls: ['https://ipfsgateway.xyz', 'https://gateway.plebpubsub.xyz', 'https://gateway.forumindex.com'],
+    ipfsGatewayUrls: ['https://ipfsgateway.xyz', 'https://gateway.routing.lol', 'https://gateway.routerofbitsocial.xyz'],
     chainProviders: {
       eth: {urls: ['https://ethrpc.xyz', 'viem'], chainId: 1},
     },

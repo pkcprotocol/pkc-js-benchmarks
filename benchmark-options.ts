@@ -172,9 +172,9 @@ let fetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
     communities
   },
   {
-    name: 'https://gateway.plebpubsub.xyz',
+    name: 'https://gateway.routing.lol',
     pkcOptions: {
-      ipfsGatewayUrls: ['https://gateway.plebpubsub.xyz'],
+      ipfsGatewayUrls: ['https://gateway.routing.lol'],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
         sol: {urls: ['https://solrpc.xyz'], chainId: 1}
@@ -186,9 +186,9 @@ let fetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
     communities
   },
   {
-    name: 'https://gateway.forumindex.com',
+    name: 'https://gateway.routerofbitsocial.xyz',
     pkcOptions: {
-      ipfsGatewayUrls: ['https://gateway.forumindex.com'],
+      ipfsGatewayUrls: ['https://gateway.routerofbitsocial.xyz'],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
         sol: {urls: ['https://solrpc.xyz'], chainId: 1}
@@ -200,9 +200,9 @@ let fetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
     communities
   },
   {
-    name: 'https://ipfsgateway.xyz, https://gateway.plebpubsub.xyz, https://gateway.forumindex.com',
+    name: 'https://ipfsgateway.xyz, https://gateway.routing.lol, https://gateway.routerofbitsocial.xyz',
     pkcOptions: {
-      ipfsGatewayUrls: ['https://ipfsgateway.xyz', 'https://gateway.plebpubsub.xyz', 'https://gateway.forumindex.com'],
+      ipfsGatewayUrls: ['https://ipfsgateway.xyz', 'https://gateway.routing.lol', 'https://gateway.routerofbitsocial.xyz'],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
         sol: {urls: ['https://solrpc.xyz'], chainId: 1}
@@ -218,10 +218,10 @@ let fetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -241,10 +241,10 @@ let fetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
 //     pkcOptions: {
 //       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
 //       httpRoutersOptions: [
-//         'https://routing.lol',
 //         'https://peers.pleb.bot',
-//         'https://peers.plebpubsub.xyz',
-//         'https://peers.forumindex.com'
+//         'https://routing.lol',
+//         'https://routerofbitsocial.xyz',
+//         'https://bsotracker.online'
 //       ],
 //       chainProviders: {
 //         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -266,13 +266,13 @@ let gatewayFetchIpnsBenchmarkOptions: CommunityListBenchmarkOptions[] = [
     communities
   },
   {
-    name: 'https://gateway.plebpubsub.xyz (gateway fetch only)',
-    pkcOptions: {ipfsGatewayUrls: ['https://gateway.plebpubsub.xyz']},
+    name: 'https://gateway.routing.lol (gateway fetch only)',
+    pkcOptions: {ipfsGatewayUrls: ['https://gateway.routing.lol']},
     communities
   },
   {
-    name: 'https://gateway.forumindex.com (gateway fetch only)',
-    pkcOptions: {ipfsGatewayUrls: ['https://gateway.forumindex.com']},
+    name: 'https://gateway.routerofbitsocial.xyz (gateway fetch only)',
+    pkcOptions: {ipfsGatewayUrls: ['https://gateway.routerofbitsocial.xyz']},
     communities
   }
 ]
@@ -347,10 +347,10 @@ let fetchCommentBenchmarkOptions: CommentListBenchmarkOptions[] = [
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -367,10 +367,10 @@ let fetchCommentBenchmarkOptions: CommentListBenchmarkOptions[] = [
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -387,10 +387,10 @@ let fetchCommentBenchmarkOptions: CommentListBenchmarkOptions[] = [
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -407,10 +407,10 @@ let fetchCommentBenchmarkOptions: CommentListBenchmarkOptions[] = [
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -430,10 +430,10 @@ let fetchCommentBenchmarkOptions: CommentListBenchmarkOptions[] = [
 //     pkcOptions: {
 //       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
 //       httpRoutersOptions: [
-//         'https://routing.lol',
 //         'https://peers.pleb.bot',
-//         'https://peers.plebpubsub.xyz',
-//         'https://peers.forumindex.com'
+//         'https://routing.lol',
+//         'https://routerofbitsocial.xyz',
+//         'https://bsotracker.online'
 //       ],
 //       chainProviders: {
 //         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -465,17 +465,30 @@ let publishBenchmarkOptions: PublishBenchmarkOptions[] = [
     communityName: publishCommunity.name,
     communityPublicKey: publishCommunity.publicKey
   },
-  // 'https://plebpubsub.xyz' was here: the provider stopped answering (connections time out, every
-  // cell NaN since v0.0.100). Re-add it if it comes back.
+  {
+    name: 'https://pubsub.routing.lol',
+    pkcOptions: {
+      pubsubKuboRpcClients: ['https://pubsub.routing.lol'],
+      chainProviders: {
+        eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
+        sol: {urls: ['https://solrpc.xyz'], chainId: 1}
+      },
+      resolveAuthorAddresses: false,
+      validatePages: false,
+      dataPath
+    },
+    communityName: publishCommunity.name,
+    communityPublicKey: publishCommunity.publicKey
+  },
   {
     name: 'libp2p js client',
     pkcOptions: {
       libp2pJsClientsOptions: [{key: 'libp2pjs'}],
       httpRoutersOptions: [
-        'https://routing.lol',
         'https://peers.pleb.bot',
-        'https://peers.plebpubsub.xyz',
-        'https://peers.forumindex.com'
+        'https://routing.lol',
+        'https://routerofbitsocial.xyz',
+        'https://bsotracker.online'
       ],
       chainProviders: {
         eth: {urls: ['https://ethrpc.xyz'], chainId: 1},
@@ -572,21 +585,20 @@ const remoteCommunity = {
   publicKey: '12D3KooWG3XbzoVyAE6Y9vHZKF64Yuuu4TjdgQKedk14iYmTEPWu',
 }
 const productionHttpRouters = [
-  'https://routing.lol',
   'https://peers.pleb.bot',
-  'https://peers.plebpubsub.xyz',
-  'https://peers.forumindex.com',
+  'https://routing.lol',
+  'https://routerofbitsocial.xyz',
+  'https://bsotracker.online',
 ]
 const productionGateways = [
   'https://ipfsgateway.xyz',
-  'https://gateway.plebpubsub.xyz',
-  'https://gateway.forumindex.com',
+  'https://gateway.routing.lol',
+  'https://gateway.routerofbitsocial.xyz',
 ]
 // the publishing client is an ordinary production client: a pubsub provider to publish through,
 // gateways to read the community record
 const remotePublisherPkcOptions = {
-  // plebpubsub.xyz dropped: it stopped answering (see publishBenchmarkOptions)
-  pubsubKuboRpcClients: ['https://pubsubprovider.xyz'],
+  pubsubKuboRpcClients: ['https://pubsubprovider.xyz', 'https://pubsub.routing.lol'],
   ipfsGatewayUrls: productionGateways,
   httpRoutersOptions: [] as string[],
   resolveAuthorAddresses: false,
@@ -662,10 +674,10 @@ replyPropagationBenchmarkOptions.push(
 // execute every cell). Base pkcOptions copied from the 'libp2p js client' fetchIpns entry:
 // libp2p-js client + production http routers, no dataPath (fresh in-memory each run).
 const loadCommunitiesHttpRouters = [
-  'https://routing.lol',
   'https://peers.pleb.bot',
-  'https://peers.plebpubsub.xyz',
-  'https://peers.forumindex.com'
+  'https://routing.lol',
+  'https://routerofbitsocial.xyz',
+  'https://bsotracker.online'
 ]
 const loadCommunitiesBasePkcOptions = {
   libp2pJsClientsOptions: [{key: 'libp2pjs'}],
